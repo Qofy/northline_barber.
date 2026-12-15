@@ -1,0 +1,169 @@
+.page, .missing {
+  min-height: 100svh;
+  color: #1b1916;
+  background: #faf2e6;
+  font: clamp(16px, 1.4vw, 25px)/1.44 Arial, sans-serif;
+}
+.page svg { width: 1.4em; height: 1.4em; flex: none; }
+.page a { color: inherit; text-decoration: none; }
+.header, .intro, .location, .services div, .services dt, .intro button {
+  display: flex;
+  align-items: center;
+}
+.header {
+  background: #1d1c1b;
+  color: #fffaf3;
+  gap: 2em;
+  padding: .8em 3%;
+}
+.logo, .profile h1, .profile h2, .intro button, .missing h1 {
+  margin: 0;
+  font: 400 1.75em/1.12 Anton, Impact, sans-serif;
+  text-transform: uppercase;
+}
+.logo { font-size: 2.12em; }
+.header span {
+  font-size: .68em;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  padding-left: 2em;
+  border-left: 1px solid;
+}
+.back {
+  margin-left: auto;
+  font-weight: bold;
+  border-bottom: .15em solid #d6af5b;
+  padding-block: .3em;
+}
+.header a:hover { color: #dfbd76; }
+.header svg { display: block; }
+.profile {
+  max-width: 1750px;
+  margin: auto;
+  padding: 2.3% 1.45%;
+  display: grid;
+  grid-template-columns: 34.5% 1fr;
+  gap: 2.6%;
+  align-items: start;
+}
+.portrait, .work {
+  background-color: #e8dfd1;
+  background-repeat: no-repeat;
+  border-radius: .65em;
+}
+/* Frame each photograph within its original local design image. */
+.portrait {
+  aspect-ratio: 556 / 774;
+  background-image: url("../../../Explore barbers in Hamburg-1.png");
+  background-size: auto 307%;
+  background-position-y: 51.3%;
+}
+.portrait[data-slug="jonas-weber"] { background-position-x: 50%; }
+.portrait[data-slug="samira-kaya"] { background-position-x: 87.4%; }
+.portrait[data-slug="malik-mensah"], .work {
+  background-image: url("../../../Malik Mensah Barber Profile in Hamburg-2 (1).png");
+}
+.portrait[data-slug="malik-mensah"] {
+  background-size: 300.72% auto;
+  background-position: 2.4% 79%;
+}
+.content { display: grid; gap: 1.55em; padding-top: .3em; }
+.intro { justify-content: space-between; gap: .6em; }
+.profile h1 { font-size: 3.65em; }
+.location { gap: .32em; margin-top: .25em; font-size: 1.1em; }
+.location svg { fill: #524a41; color: #524a41; width: 1.1em; }
+.intro button {
+  justify-content: center;
+  gap: .6em;
+  border: none;
+  padding: .64em 1.1em;
+  border-radius: .45em;
+  background: #906c27;
+  color: white;
+  font-size: 1.35em;
+  opacity: 1;
+  cursor: not-allowed;
+}
+.services {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin: 0;
+  gap: .65em 1em;
+}
+.services div {
+  padding: .65em 1em;
+  background: #efe3d1;
+  border-radius: .58em;
+  justify-content: space-between;
+  font-weight: bold;
+}
+.services dt { gap: .8em; }
+.services dd {
+  margin: 0;
+  padding-left: .8em;
+  border-left: 1px solid #bcaa90;
+  font-size: 1.28em;
+}
+.profile p { margin: .4em 0 0; }
+.gallery {
+  margin-top: .7em;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.35%;
+}
+.work {
+  aspect-ratio: 322 / 252;
+  background-size: 519.25% auto;
+  background-position-y: 95.2%;
+}
+.work:first-child { background-position-x: 46.8%; }
+.work:nth-child(2) { background-position-x: 72.2%; }
+.work:last-child { background-position-x: 97.7%; }
+.placeholder {
+  grid-column: 1 / -1;
+  display: grid;
+  justify-items: center;
+  gap: .65em;
+  color: #62594f;
+  background: #eee6da;
+  padding: 3em 1em;
+  border-radius: .65em;
+}
+.missing { box-sizing: border-box; text-align: center; padding: 25vh 6%; }
+.missing h1 { font-size: 2.5em; }
+.missing a { color: #715013; font-weight: bold; }
+
+@media (max-width: 1040px) {
+  .profile h1 { font-size: 5vw; }
+  .intro button { font-size: 1.15em; }
+  .services div { padding: .6em; }
+  .services dt { gap: .4em; }
+}
+@media (max-width: 820px) {
+  .header span, .header a:last-child { display: none; }
+  .header { gap: .4em; padding: 1em 4%; }
+  .logo { font-size: 1.65em; }
+  .back { font-size: .9em; }
+  .profile { display: block; padding: 5%; max-width: 560px; }
+  .portrait { aspect-ratio: 1.4; background-size: auto 307%; }
+  .portrait[data-slug="malik-mensah"] { background-position-y: 25%; }
+  .portrait[data-slug="samira-kaya"] { background-position-x: 93.8%; }
+  .content { padding-top: 1.25em; gap: 1.35em; }
+  .intro { flex-direction: column; align-items: stretch; gap: 1em; }
+  .profile h1 { font-size: clamp(2.4em, 12vw, 4em); }
+  .services { grid-template-columns: 1fr; }
+  .services div { padding: .75em 1em; }
+  .gallery { gap: 2%; }
+  .work { border-radius: .4em; }
+}
+
+.sample {
+  aspect-ratio: 1;
+  background-size: 303% auto;
+  background-repeat: no-repeat;
+  background-position: center;
+  border-radius: .6em;
+}
+.sample:first-child { background-position-x: .25%; }
+.sample:last-child { background-position-x: 99.75%; }
+.note { display: block; margin-top: .6em; color: #665c50; font-size: .82em; }
